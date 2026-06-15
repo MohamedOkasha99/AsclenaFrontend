@@ -1,0 +1,178 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Asclena Medical AI — design tokens.
+ * Deep Navy #164E63, Bright Teal #22D3EE, Page bg #F8FAFC.
+ * Clinical risk: red (high), amber (moderate), green (low).
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand */
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+
+  /* Clinical risk semantic */
+  --color-risk-high: var(--risk-high);
+  --color-risk-high-soft: var(--risk-high-soft);
+  --color-risk-moderate: var(--risk-moderate);
+  --color-risk-moderate-soft: var(--risk-moderate-soft);
+  --color-risk-low: var(--risk-low);
+  --color-risk-low-soft: var(--risk-low-soft);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand */
+  --navy-900: oklch(0.31 0.05 220);   /* #164E63 deep navy */
+  --navy-800: oklch(0.36 0.05 220);
+  --navy-700: oklch(0.42 0.05 220);
+  --teal-300: oklch(0.86 0.12 200);
+  --teal-400: oklch(0.81 0.14 200);   /* #22D3EE bright teal */
+  --teal-500: oklch(0.72 0.15 200);
+
+  /* Page / surfaces */
+  --background: oklch(0.985 0.005 230);   /* #F8FAFC */
+  --foreground: oklch(0.18 0.04 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 230);
+
+  --primary: var(--navy-900);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.01 230);
+  --secondary-foreground: var(--navy-900);
+  --muted: oklch(0.96 0.01 230);
+  --muted-foreground: oklch(0.5 0.02 230);
+  --accent: var(--teal-400);
+  --accent-foreground: var(--navy-900);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 230);
+  --input: oklch(0.92 0.01 230);
+  --ring: var(--teal-400);
+
+  /* Clinical risk */
+  --risk-high: oklch(0.58 0.22 27);          /* red-600 */
+  --risk-high-soft: oklch(0.95 0.04 27);     /* red-100 */
+  --risk-moderate: oklch(0.7 0.17 70);       /* amber-600 */
+  --risk-moderate-soft: oklch(0.96 0.06 90); /* amber-100 */
+  --risk-low: oklch(0.62 0.16 150);          /* green-600 */
+  --risk-low-soft: oklch(0.95 0.06 150);     /* green-100 */
+
+  /* Sidebar (used by dashboard) */
+  --sidebar: var(--navy-900);
+  --sidebar-foreground: oklch(0.96 0.01 230);
+  --sidebar-primary: var(--teal-400);
+  --sidebar-primary-foreground: var(--navy-900);
+  --sidebar-accent: oklch(0.36 0.05 220);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.36 0.05 220 / 50%);
+  --sidebar-ring: var(--teal-400);
+}
+
+.dark {
+  --background: oklch(0.18 0.04 230);
+  --foreground: oklch(0.96 0.01 230);
+  --card: oklch(0.24 0.04 230);
+  --card-foreground: oklch(0.96 0.01 230);
+  --popover: oklch(0.24 0.04 230);
+  --popover-foreground: oklch(0.96 0.01 230);
+  --primary: var(--teal-400);
+  --primary-foreground: var(--navy-900);
+  --secondary: oklch(0.28 0.04 230);
+  --secondary-foreground: oklch(0.96 0.01 230);
+  --muted: oklch(0.28 0.04 230);
+  --muted-foreground: oklch(0.7 0.02 230);
+  --accent: oklch(0.28 0.04 230);
+  --accent-foreground: oklch(0.96 0.01 230);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.96 0.01 230);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--teal-400);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* Modal entrance animations */
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-drop-in {
+  0%   { opacity: 0; transform: translate3d(0, -110vh, 0) scale(0.94) rotate(-1deg); }
+  55%  { opacity: 1; transform: translate3d(0, 24px, 0) scale(1.01) rotate(0.4deg); }
+  72%  { transform: translate3d(0, -14px, 0) scale(0.995) rotate(-0.2deg); }
+  86%  { transform: translate3d(0, 6px, 0) scale(1) rotate(0deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+.animate-overlay-in {
+  animation: overlay-fade-in 260ms ease-out both;
+}
+.animate-modal-drop {
+  animation: modal-drop-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
